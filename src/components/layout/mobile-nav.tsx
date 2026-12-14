@@ -63,7 +63,7 @@ export function MobileNav({ onNavigate, pathname }: MobileNavProps) {
           </Link>
         </Button>
         <Button asChild size="lg" className="h-11">
-          <Link href="/merchant" onClick={onNavigate}>
+          <Link href="/merchant/sign-up" onClick={onNavigate}>
             Become a Merchant
             <ArrowRight data-icon="inline-end" />
           </Link>

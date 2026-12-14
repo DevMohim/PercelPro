@@ -94,7 +94,7 @@ export function Navbar() {
               asChild
               className="hidden h-10 px-4 shadow-sm hover:bg-primary/90 sm:inline-flex"
             >
-              <Link href="/merchant">
+              <Link href="/merchant/sign-up">
                 Become a Merchant
                 <ArrowRight data-icon="inline-end" />
               </Link>

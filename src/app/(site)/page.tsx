@@ -28,7 +28,7 @@ export default function Home() {
 
       <div className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
         <Button asChild size="lg" className="h-11 px-5 shadow-sm">
-          <Link href="/merchant">
+          <Link href="/merchant/sign-up">
             Become a Merchant
             <ArrowRight data-icon="inline-end" />
           </Link>

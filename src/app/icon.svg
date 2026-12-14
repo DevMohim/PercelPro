@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="ParcelPro">
+  <rect width="64" height="64" rx="16" fill="#2563EB" />
+  <path d="M32 12.5 50 22.6 32 32.7 14 22.6 32 12.5Z" fill="#FFFFFF" />
+  <path
+    d="M32 12.5 50 22.6v19.8L32 52.5 14 42.4V22.6l18-10.1Z"
+    fill="none"
+    stroke="#FFFFFF"
+    stroke-width="4"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M14 22.6 32 32.7l18-10.1M32 32.7v19.8"
+    fill="none"
+    stroke="#FFFFFF"
+    stroke-width="4"
+    stroke-linejoin="round"
+  />
+</svg>
