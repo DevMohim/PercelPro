@@ -16,6 +16,7 @@ type PasswordFieldProps = {
   placeholder?: string;
   autoComplete?: string;
   hint?: string;
+  error?: string;
   labelAction?: ReactNode;
   /** Renders the live strength meter under the input. */
   showStrength?: boolean;
@@ -28,6 +29,7 @@ export function PasswordField({
   placeholder = "••••••••",
   autoComplete = "new-password",
   hint,
+  error,
   labelAction,
   showStrength = false,
 }: PasswordFieldProps) {
@@ -41,6 +43,7 @@ export function PasswordField({
         name={name}
         label={label}
         hint={hint}
+        error={error}
         labelAction={labelAction}
         type={visible ? "text" : "password"}
         placeholder={placeholder}

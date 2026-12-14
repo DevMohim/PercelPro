@@ -25,17 +25,22 @@ function GoogleIcon() {
 
 type GoogleButtonProps = {
   label: string;
+  disabled?: boolean;
 };
 
-export function GoogleButton({ label }: GoogleButtonProps) {
+export function GoogleButton({ label, disabled = false }: GoogleButtonProps) {
   return (
-    <Button
-      type="button"
-      variant="outline"
-      className="h-11 w-full justify-center gap-2 border-border bg-surface text-sm font-medium text-brand-dark shadow-none hover:bg-muted"
-    >
-      <GoogleIcon />
-      {label}
-    </Button>
+    <div className="w-full" title={disabled ? "Coming soon" : undefined}>
+      <Button
+        type="button"
+        variant="outline"
+        disabled={disabled}
+        className="h-11 w-full justify-center gap-2 border-border bg-surface text-sm font-medium text-brand-dark shadow-none hover:bg-muted"
+      >
+        <GoogleIcon />
+        {label}
+        {disabled ? <span className="sr-only">(coming soon)</span> : null}
+      </Button>
+    </div>
   );
 }

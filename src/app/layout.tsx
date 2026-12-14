@@ -3,6 +3,9 @@ import { Inter, Manrope } from "next/font/google";
 
 import "./globals.css";
 
+import { FlashToasts } from "@/components/flash-toasts";
+import { Toaster } from "@/components/ui/sonner";
+
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
@@ -32,6 +35,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     >
       <body className="flex min-h-full flex-col bg-background text-foreground">
         {children}
+        <FlashToasts />
+        <Toaster />
       </body>
     </html>
   );
