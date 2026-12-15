@@ -5,7 +5,7 @@ import "./globals.css";
 
 import { FlashToasts } from "@/components/flash-toasts";
 import { Toaster } from "@/components/ui/sonner";
-import { NavLinks } from "@/components/layout/navbar";
+import { Navbar } from "@/components/layout/navbar";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -32,10 +32,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${manrope.variable} h-full scroll-pt-16 antialiased lg:scroll-pt-[72px]`}
+      suppressHydrationWarning
+      className={`${inter.variable} ${manrope.variable} h-full scroll-pt-16 antialiased lg:scroll-pt-18`}
     >
-      <body className="flex min-h-full flex-col bg-background text-foreground">
-        <NavLinks />
+      <body suppressHydrationWarning className="flex min-h-full flex-col bg-background text-foreground">
+        <Navbar />
         {children}
         <FlashToasts />
         <Toaster />

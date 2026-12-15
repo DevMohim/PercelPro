@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function SignUpPage() {
   return (
-    <AuthCard className="mx-auto max-w-[440px]">
+    <AuthCard className="mx-auto max-w-110">
       <AuthHeader
         eyebrow="Get started"
         title="Create your account"

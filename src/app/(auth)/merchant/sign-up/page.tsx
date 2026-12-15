@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function MerchantSignUpPage() {
   return (
-    <AuthCard className="mx-auto max-w-[540px]">
+    <AuthCard className="mx-auto max-w-135">
       <MerchantSignUpForm />
     </AuthCard>
   );

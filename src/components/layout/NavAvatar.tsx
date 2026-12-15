@@ -10,21 +10,36 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { useSession } from "@/lib/auth-client";
+import { signOut, useSession } from "@/lib/auth-client";
 import { LayoutDashboard, Settings, User } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
-const dropdownItems = [
-  { label: "Dashboard", href: "/dashboard" , icon : LayoutDashboard},
-  { label: "Profile", href: "/profile" ,icon: User},
-  { label: "Settings", href: "/settings" ,icon : Settings },
-];
+
 
 export function NavAvatar() {
   const { data: session } = useSession();
   const user = session?.user;
+  const router = useRouter()
+
+  const dropdownItems = [
+    { label: "Dashboard", href: `/dashboard/${user?.role}`, icon: LayoutDashboard },
+    { label: "Profile", href: "/profile", icon: User },
+    { label: "Settings", href: "/settings", icon: Settings },
+  ];
 
   if (!user) return null;
+
+  const handleSignOut = async () => {
+    const result = await signOut({
+      fetchOptions: {
+        onSuccess: () => router.push("/sign-in"),
+      },
+    });
+    if (!result) {
+      console.error("Sign out failed:", result);
+    }
+  } 
 
   return (
     <DropdownMenu>
@@ -52,9 +67,9 @@ export function NavAvatar() {
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
-          <Link href="/sign-in">
-            <DropdownMenuItem variant="destructive" className="font-semibold cursor-pointer">Sign out</DropdownMenuItem>
-          </Link>
+          <button>
+            <DropdownMenuItem variant="destructive" className="font-semibold cursor-pointer" onClick={handleSignOut}>Sign out</DropdownMenuItem>
+          </button>
         </DropdownMenuGroup>
       </DropdownMenuContent>
     </DropdownMenu>
