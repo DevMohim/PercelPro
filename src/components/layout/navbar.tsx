@@ -1,120 +1,133 @@
 "use client";
 
-import { ArrowRight, Menu } from "lucide-react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
-
-import { Logo } from "@/components/brand/logo";
-import { Button } from "@/components/ui/button";
-import { Sheet, SheetTrigger } from "@/components/ui/sheet";
+import Image from "next/image";
 import { cn } from "@/lib/utils";
+import { Home, Map, Zap } from "lucide-react";
+import logoImage from "../../../public/apple-icon.png";
+import { useSession } from "@/lib/auth-client";
 
-import { isActivePath, navLinks } from "./nav-links";
-import { MobileNav } from "./mobile-nav";
+import { NavAvatar } from "./NavAvatar";
 
-function useScrolled(offset = 8) {
-  const [scrolled, setScrolled] = useState(false);
+const routes = [
+  { href: "/", label: "Home", icon: Home },
+  { href: "/branches", label: "Branches", icon: Map },
+  { href: "/pricing", label: "Pricing", icon: Zap },
+];
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > offset);
+const isActive = (path: string) =>
+  typeof window !== "undefined" &&
+  (window.location.pathname === path ||
+    window.location.pathname.startsWith(path + "/"));
 
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
+function Logo() {
+  return (
+    <Link href="/" className="flex items-center gap-2 shrink-0">
+      <Image
+        src={logoImage}
+        alt="ParcelPro logo"
+        width={32}
+        height={32}
+        className="size-8 rounded-md"
+        
+      />
+      <span className="text-xl font-bold text-foreground">ParcelPro</span>
+    </Link>
+  );
+}
 
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [offset]);
+function NavRoutes() {
+     return (
+    <div className="hidden sm:flex items-center gap-8">
+      {routes.map((r) => {
+        const active = isActive(r.href);
+        const Icon = r.icon;
 
-  return scrolled;
+        return (
+          <Link
+            key={r.href}
+            href={r.href}
+            className={cn(
+              "text-[13px] font-medium text-muted-foreground hover:text-primary transition-colors",
+              active && "text-primary",
+            )}
+          >
+            <div className="flex flex-col items-center gap-0.5">
+              <Icon
+                className={cn(
+                  "h-4 w-4",
+                  active ? "text-primary" : "text-muted-foreground",
+                )}
+              />
+              <span className="text-sm font-medium">{r.label}</span>
+            </div>
+          </Link>
+        );
+      })}
+    </div>
+  );
+  }
+
+function CtaButtons() {
+  const {data: session} = useSession();
+  const user = session?.user;
+  
+  if (user) {
+    return (
+    <NavAvatar />
+    );
+  } else {
+    return (
+      <div className="flex items-center gap-3 shrink-0">
+        <Link
+          href="/sign-in"
+          className="inline-flex items-center rounded-md border border-primary bg-transparent px-4 py-2 text-[13px] font-medium text-primary whitespace-nowrap transition-all duration-200 hover:bg-primary/10 hover:-translate-y-0.5 active:scale-95 motion-reduce:transition-none motion-reduce:transform-none"
+        >
+          Sign In
+        </Link>
+        <Link
+          href="/merchant/sign-up"
+          className="inline-flex items-center rounded-md bg-primary px-4 py-2 text-[13px] font-medium text-primary-foreground whitespace-nowrap shadow-sm transition-all duration-200 hover:bg-primary/90 hover:shadow-md hover:-translate-y-0.5 active:scale-95 motion-reduce:transition-none motion-reduce:transform-none"
+        >
+          Become a Merchant
+        </Link>
+      </div>
+    );
+  }
+}
+
+function NavbarShell({ children }: { children: React.ReactNode }) {
+  return (
+    <nav className="fixed inset-x-0 top-0 z-50 bg-surface/95 backdrop-blur-md border-b border-border/50 transition-shadow duration-200 motion-reduce:transition-none supports-backdrop-filter:bg-surface/85">
+      <div className="max-w-350 mx-auto px-4 sm:px-6 py-3">
+        <div className="flex items-center justify-between flex-col sm:flex-row gap-4">
+          {children}
+        </div>
+      </div>
+    </nav>
+  );
+}
+
+export function NavLinks() {
+  return (
+    <NavbarShell>
+      <Logo />
+      <div className="flex items-center gap-8">
+        <NavRoutes />
+        <CtaButtons />
+      </div>
+    </NavbarShell>
+  );
 }
 
 export function Navbar() {
-  const pathname = usePathname();
-  const scrolled = useScrolled();
-
-  // Keyed by the route the drawer was opened on, so navigating closes it
-  // without an effect.
-  const [openedOnPath, setOpenedOnPath] = useState<string | null>(null);
-  const mobileOpen = openedOnPath === pathname;
-  const closeMobileNav = () => setOpenedOnPath(null);
-
   return (
-    <Sheet
-      open={mobileOpen}
-      onOpenChange={(open) => setOpenedOnPath(open ? pathname : null)}
-    >
-      <header
-        className={cn(
-          "fixed inset-x-0 top-0 z-50 bg-surface/95 backdrop-blur-md transition-shadow duration-200 motion-reduce:transition-none supports-backdrop-filter:bg-surface/85",
-          // Hairline drawn as a pseudo-element so the fixed height stays exact.
-          "after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-px after:transition-colors",
-          scrolled
-            ? "shadow-nav after:bg-border"
-            : "shadow-none after:bg-border/60"
-        )}
-      >
-        <div className="mx-auto grid h-16 max-w-7xl grid-cols-[1fr_auto] items-center gap-4 px-4 sm:px-6 lg:h-[72px] lg:grid-cols-[1fr_auto_1fr] lg:px-8">
-          <Logo />
-
-          <nav
-            aria-label="Main navigation"
-            className="hidden items-center gap-1 lg:flex"
-          >
-            {navLinks.map((link) => {
-              const active = isActivePath(pathname, link.href);
-
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  aria-current={active ? "page" : undefined}
-                  className={cn(
-                    "rounded-lg px-3 py-2 text-sm font-medium transition-colors",
-                    active
-                      ? "bg-primary/8 text-primary"
-                      : "text-muted-foreground hover:bg-muted hover:text-foreground"
-                  )}
-                >
-                  {link.label}
-                </Link>
-              );
-            })}
-          </nav>
-
-          <div className="flex items-center justify-end gap-2">
-            <Button
-              asChild
-              variant="ghost"
-              className="hidden h-10 px-4 text-muted-foreground hover:text-foreground lg:inline-flex"
-            >
-              <Link href="/sign-in">Sign In</Link>
-            </Button>
-
-            <Button
-              asChild
-              className="hidden h-10 px-4 shadow-sm hover:bg-primary/90 sm:inline-flex"
-            >
-              <Link href="/merchant/sign-up">
-                Become a Merchant
-                <ArrowRight data-icon="inline-end" />
-              </Link>
-            </Button>
-
-            <SheetTrigger asChild>
-              <Button
-                variant="ghost"
-                size="icon-lg"
-                aria-label="Open navigation menu"
-                className="-mr-1 text-foreground hover:bg-muted lg:hidden"
-              >
-                <Menu className="size-5" />
-              </Button>
-            </SheetTrigger>
-          </div>
-        </div>
-      </header>
-
-      <MobileNav pathname={pathname} onNavigate={closeMobileNav} />
-    </Sheet>
+    <NavbarShell>
+      <Logo />
+      <div className="flex items-center gap-8">
+        <NavRoutes />
+        <CtaButtons />
+      </div>
+    </NavbarShell>
   );
 }

@@ -1,26 +1,44 @@
 "use client"
 
-import { Toaster as SonnerToaster, type ToasterProps } from "sonner"
+import { useTheme } from "next-themes"
+import { Toaster as Sonner, type ToasterProps } from "sonner"
+import { CircleCheckIcon, InfoIcon, TriangleAlertIcon, OctagonXIcon, Loader2Icon } from "lucide-react"
 
-function Toaster(props: ToasterProps) {
+const Toaster = ({ ...props }: ToasterProps) => {
+  const { theme = "system" } = useTheme()
+
   return (
-    <SonnerToaster
+    <Sonner
+      theme={theme as ToasterProps["theme"]}
       className="toaster group"
-      position="top-right"
-      offset={{ top: 88, right: 24, bottom: 24, left: 24 }}
-      mobileOffset={{ top: 80, right: 16, bottom: 16, left: 16 }}
+      icons={{
+        success: (
+          <CircleCheckIcon className="size-4" />
+        ),
+        info: (
+          <InfoIcon className="size-4" />
+        ),
+        warning: (
+          <TriangleAlertIcon className="size-4" />
+        ),
+        error: (
+          <OctagonXIcon className="size-4" />
+        ),
+        loading: (
+          <Loader2Icon className="size-4 animate-spin" />
+        ),
+      }}
+      style={
+        {
+          "--normal-bg": "var(--popover)",
+          "--normal-text": "var(--popover-foreground)",
+          "--normal-border": "var(--border)",
+          "--border-radius": "var(--radius)",
+        } as React.CSSProperties
+      }
       toastOptions={{
         classNames: {
-          toast:
-            "group toast font-sans group-[.toaster]:rounded-xl group-[.toaster]:border-border group-[.toaster]:shadow-lg",
-          title: "group-[.toast]:text-sm group-[.toast]:font-semibold",
-          description: "group-[.toast]:text-[13px] group-[.toast]:text-muted-foreground",
-          actionButton:
-            "group-[.toast]:bg-primary group-[.toast]:text-primary-foreground",
-          cancelButton:
-            "group-[.toast]:bg-muted group-[.toast]:text-muted-foreground",
-          closeButton:
-            "group-[.toast]:border-border group-[.toast]:bg-popover group-[.toast]:text-muted-foreground",
+          toast: "cn-toast",
         },
       }}
       {...props}
